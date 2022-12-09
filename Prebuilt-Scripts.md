@@ -2,6 +2,20 @@
 
 You don't need to build Ultraviolet in order to use it.
 
-You can extract the scripts from the NPM package in the [releases section](https://github.com/titaniumnetwork-dev/Ultraviolet/releases). All the scripts you would typically look for (`uv.bundle.js`, `uv.handler.js`, `uv.sw.js`, and `uv.config.js`) are found within the `dist` directory.
+You can extract the scripts from the archive of the NPM package in the [releases section](https://github.com/titaniumnetwork-dev/Ultraviolet/releases).
 
-If you cannot open the tar.gz (Chrome OS?), use a [converter](https://cloudconvert.com/tar.gz-to-zip). We can only do so much to make the scripts accessible.
+The tarball looks like:
+
+```
+.
+└── package
+    ├── dist
+    │   ├── sw.js
+    │   ├── uv.bundle.js
+    │   ├── uv.client.js
+    │   ├── uv.config.js
+    │   ├── uv.handler.js
+    │   ├── uv.sw.js
+```
+
+To use the prebuilt scripts, simply copy the contents of the dist directory to a folder named `uv` in your webserver's public directory.
