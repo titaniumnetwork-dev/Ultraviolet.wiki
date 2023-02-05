@@ -3,19 +3,18 @@
 1. Clone the repository
 
 ```sh
-$ git clone https://github.com/titaniumnetwork-dev/Ultraviolet.git
-> Cloning into Ultraviolet...
-$ cd Ultraviolet
+git clone https://github.com/titaniumnetwork-dev/Ultraviolet.git
+cd Ultraviolet
 ```
 
 2. Install dependencies
 
 ```sh
-$ npm install
+npm install
 ```
 
 3. Produce the `dist/` directory and compile scripts
 
 ```sh
-$ npm run build
+npm run build
 ```

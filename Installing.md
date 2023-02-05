@@ -3,7 +3,7 @@
 > This will provide built files and the JS API to access the path of dist files.
 
 ```sh
-$ npm install @titainiumnetwork-dev/ultraviolet
+npm install @titainiumnetwork-dev/ultraviolet
 ```
 
 You can use this in your project via:
