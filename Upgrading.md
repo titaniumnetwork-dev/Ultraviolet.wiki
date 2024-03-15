@@ -4,7 +4,7 @@ Newer versions of Ultraviolet use [bare-mux](https://github.com/MercuryWorkshop/
 
 ## Adding the transport
 
-Transports run in the service worker, which requires you to import them into the service worker. This is as easy as downloading the transport and importing it into your existing service worker like shown below.
+Transports run in the service worker, which requires you to import them into the service worker. This is as easy as downloading the transport and importing it into your existing service worker like shown below. This should be imported in the main thread.
 
 ```javascript
 importScripts('/path/to/transport/index.js');
