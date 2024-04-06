@@ -15,11 +15,12 @@ You can have multiple transports imported and switch between them using bare-mux
 If using a bundler, it is as easy as calling SetTransport imported from bare-mux.
 ```js
 import { SetTransport } from '@mercuryworkshop/bare-mux';
-
-SetTransport("EpxMod.EpoxyClient", { wisp: "wss://wisp.mercurywork.shop/" });
-SetTransport("BareMod.BareClient", "https://example.com/bare/");
+navigator.serviceWorker.ready.then((sw) => {
+    SetTransport("EpxMod.EpoxyClient", { wisp: "wss://wisp.mercurywork.shop/" });
+    SetTransport("BareMod.BareClient", "https://example.com/bare/");
+});
 ```
 
 If not using a bundler, include the `bare.cjs` file in releases and call `BareMux.SetTransport` from the document.
 
-Your transport should get set after the service worker is registered, otherwise this may cause issues.
+Your transport should get set after the service worker is ready, otherwise this may cause issues.
