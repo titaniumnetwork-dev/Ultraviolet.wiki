@@ -26,5 +26,5 @@ SetTransport("BareMod.BareClient", "https://example.com/bare/");
 ```
 
 If not using a bundler, include the `bare.cjs` file in releases and call `BareMux.SetTransport` from the document.
-
+You should also be sure to import bare-mux into the service worker as shown above with the transports.
 Your transport should get set after the service worker is ready, otherwise this may cause issues.
