@@ -34,6 +34,6 @@ await connection.setTransport("/baremod/index.mjs", ["https://tomp.app/"]);
 
 ```
 
-It is recommended to keep your ultraviolet page in an IFrame of the page with the initialized connection, as sometimes the worker loses connection and needs to contact the page to get a MessagePort back. If your enviroment is not setup like this, it may cause issues.
+It is recommended to keep your UltraViolet page in an IFrame of the page with the initialized connection, as sometimes the worker loses connection and needs to contact the page to get a `MessagePort` back. If your enviroment is not setup like this, it may cause issues.
 
 Your transport should get set before the service worker is ready, otherwise this may cause issues.
