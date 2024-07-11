@@ -2,33 +2,38 @@
 
 Newer versions of Ultraviolet use [bare-mux](https://github.com/MercuryWorkshop/bare-mux), a way to switch bare clients easily. To do this, you must pick a transport to install and use on your service. Some examples of ones are [EpoxyTransport](https://github.com/MercuryWorkshop/EpoxyTransport), [CurlTransport](https://github.com/MercuryWorkshop/CurlTransport), and [Bare-Client](https://github.com/MercuryWorkshop/Bare-as-module3).
 
-## Adding the transport
+### Hosting files
+Your files should be statically available from your web server. For this example [EpoxyTransport](https://github.com/MercuryWorkshop/EpoxyTransport) will be hosted at `/epoxy/` and [bare-mux](https://github.com/MercuryWorkshop/bare-mux) will be hosted at `bare-mux`
 
-Transports run in the service worker, which requires you to import them into the service worker. This is as easy as downloading the transport and importing it into your existing service worker like shown below.
-
-```javascript
-importScripts('/path/to/transport/index.js');
-```
-This should also be imported in the main thread via a script tag or other means.
-```html
-<script src="/path/to/transport/index.js" defer></script> 
-```
-You can have multiple transports imported and switch between them using bare-mux.
-
-## Switching transports
-If using a bundler, it is as easy as calling SetTransport imported from bare-mux.
+When using express, all transports and bare-mux provide a path that can be imported into your backend that hosts the static files. An example is shown below.
 ```js
-import { SetTransport } from '@mercuryworkshop/bare-mux';
+import { epoxyPath } from "@mercuryworkshop/epoxy-transport";
+import { baremuxPath } from "@mercuryworkshop/bare-mux/node";
 
-SetTransport("EpxMod.EpoxyClient", { wisp: "wss://wisp.mercurywork.shop/" });
-SetTransport("BareMod.BareClient", "https://example.com/bare/");
+app.use("/epoxy/", express.static(epoxyPath));
+app.use("/baremux/", express.static(baremuxPath));
+```
+
+### Starting a connection
+The newest version of bare-mux uses [SharedWorkers](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker). To initialize bare-mux we have to start a connection. The connection takes the worker path in as a required argument that is needed to proceed with the connection. The 
+```js
+import { BareMuxConnection } from '@mercuryworkshop/bare-mux'
+let connection = new BareMuxConnection('/baremux/worker.js')
+```
+
+Without using a bundler:
+```js
+let connection = new BareMux.BareMuxConnection('/baremux/worker.js')
+```
+
+### Setting the transport
+After your connection is setup, you can call `connection.setTransport` to change your transport. The first argument is required and the path to the module version of your transport. For most of them it should be `/path/to/transport/index.mjs`, otherwise it should be checked. The second required path is an array that gets interpreted as arguments.
+```js
+await connection.setTransport('/epoxy/index.mjs', [{ wisp: "wss://wisp.mercurywork.shop/" }]);
+await connection.setTransport("/baremod/index.mjs", ["https://tomp.app/"]);
 
 ```
 
-If not using a bundler, include the `bare.cjs` file in releases and call `BareMux.SetTransport` from the document.
+It is recommended to keep your ultraviolet page in an IFrame of the page with the initialized connection, as sometimes the worker loses connection and needs to contact the page to get a MessagePort back. If your enviroment is not setup like this, it may cause issues.
 
-
-You should also be sure to import bare-mux into the service worker as shown above with the transports.
-
-
-Your transport should get set after the service worker is ready, otherwise this may cause issues.
+Your transport should get set before the service worker is ready, otherwise this may cause issues.
