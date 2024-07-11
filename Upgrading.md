@@ -17,13 +17,13 @@ app.use("/baremux/", express.static(baremuxPath));
 ### Starting a connection
 The newest version of bare-mux uses [SharedWorkers](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker). To initialize bare-mux we have to start a connection. The connection takes the worker path in as a required argument that is needed to proceed with the connection. The 
 ```js
-import { BareMuxConnection } from '@mercuryworkshop/bare-mux'
-let connection = new BareMuxConnection('/baremux/worker.js')
+import { BareMuxConnection } from "@mercuryworkshop/bare-mux"
+let connection = new BareMuxConnection("/baremux/worker.js")
 ```
 
 Without using a bundler:
 ```js
-let connection = new BareMux.BareMuxConnection('/baremux/worker.js')
+let connection = new BareMux.BareMuxConnection("/baremux/worker.js")
 ```
 
 ### Setting the transport
