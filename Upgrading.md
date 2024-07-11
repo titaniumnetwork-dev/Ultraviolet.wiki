@@ -29,7 +29,7 @@ let connection = new BareMux.BareMuxConnection('/baremux/worker.js')
 ### Setting the transport
 After your connection is setup, you can call `connection.setTransport` to change your transport. The first argument is required and the path to the module version of your transport. For most of them it should be `/path/to/transport/index.mjs`, otherwise it should be checked. The second required path is an array that gets interpreted as arguments.
 ```js
-await connection.setTransport('/epoxy/index.mjs', [{ wisp: "wss://wisp.mercurywork.shop/" }]);
+await connection.setTransport("/epoxy/index.mjs", [{ wisp: "wss://wisp.mercurywork.shop/" }]);
 await connection.setTransport("/baremod/index.mjs", ["https://tomp.app/"]);
 
 ```
