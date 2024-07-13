@@ -40,4 +40,4 @@ It is recommended to keep your UltraViolet page in an IFrame of the page with th
 
 Your transport should get set before the service worker is ready, otherwise this may cause a race condition and the transport may not be used for some requests.
 
-If you are moving from bare-mux v1, you can remove your imports of the transportss in the page and service worker as bare-mux v2 streamlines the experience to where imports are loaded inside of the SharedWorker. The only time where bare-mux needs to be imported is when you are making the connection with `BareMuxConnection`.
+If you are moving from bare-mux v1, you can remove your imports of the transportss in the page and service worker as bare-mux v2 streamlines the experience to where imports are loaded inside of the SharedWorker. The only time where bare-mux needs to be imported now is when you are making the connection with `BareMuxConnection`.
